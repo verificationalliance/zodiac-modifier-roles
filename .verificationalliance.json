@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "project": "packages/evm/formal",
+ "modules": [
+  "DecoderFaithfulness",
+  "ConditionPacking",
+  "Bridge",
+  "EIP712",
+  "MultiSend"
+ ],
+ "claims": [
+  {
+   "says": "If a condition tree describes the encoded call arguments, each node the Roles decoder model visits is at its component's ABI encoding or a Slice window, reads no calldata, or is in an unfit variant.",
+   "theorem": "DecoderFaithfulness.decoder_locations",
+   "about": "model"
+  },
+  {
+   "says": "For every flat condition array meeting the Packable checks, the modelled unpack of the modelled pack buffer returns the annotated input tree and the maximum pluck index plus one.",
+   "theorem": "ConditionPacking.pack_roundtrip",
+   "about": "model"
+  },
+  {
+   "says": "If a well-typed tree is normalized, flattened to a Packable array reading back as it, packed and unpacked, the modelled contract's non-reverting evaluation matches its reading of the original tree.",
+   "theorem": "Bridge.sdk_pipeline",
+   "about": "model"
+  },
+  {
+   "says": "For any hash function, if the type trees match the EIP-712 layouts of the domain and primary type, the modelled hashTypedMessage on their ABI encodings returns the EIP-712 digest.",
+   "theorem": "EIP712.hashTypedMessage_spec",
+   "about": "model"
+  },
+  {
+   "says": "When the modelled MultiSendUnwrapper.unwrap accepts calldata, the modelled MultiSend loop over the decoded transactions bytes runs exactly the unwrapped entries, in order, with their calldata slices.",
+   "theorem": "MultiSend.unwrap_exec",
+   "about": "model"
+  }
+ ]
+}
